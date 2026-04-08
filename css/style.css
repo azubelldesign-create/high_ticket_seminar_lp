@@ -1,0 +1,643 @@
+/* =========================================
+   Reset & Base
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-black: #111111;
+    --color-navy: #0A1128;
+    --color-cta: #E65C00;
+    --color-cta-hover: #FF6600;
+    --color-gold: #D4AF37;
+    --color-white: #FFFFFF;
+    --color-offwhite: #F9F9F9;
+    --color-gray: #4A4A4A;
+    --color-lightgray: #E0E0E0;
+
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-black);
+    background-color: var(--color-white);
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.sp-br {
+    display: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+section {
+    padding: 90px 0;
+}
+
+/* =========================================
+   Typography & Titles
+   ========================================= */
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    color: var(--color-navy);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-cta);
+    margin: 20px auto 0;
+}
+
+/* =========================================
+   Buttons & CTA Elements
+   ========================================= */
+.cta-wrap {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.cta-microcopy {
+    color: var(--color-white);
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 60px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-white);
+    background: var(--color-cta);
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(230, 92, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    font-family: var(--font-sans);
+}
+
+.cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-cta-hover);
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(230, 92, 0, 0.5);
+}
+
+.cta-btn:hover::before {
+    opacity: 1;
+}
+
+.cta-btn .arrow {
+    margin-left: 15px;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.cta-btn:hover .arrow {
+    transform: translateX(8px);
+}
+
+/* =========================================
+   ① Hero Section (Benefit)
+   ========================================= */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
+    padding: 0 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(10, 17, 40, 0.95), rgba(17, 17, 17, 0.8));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-white);
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--color-gold);
+    color: var(--color-black);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-family: var(--font-sans);
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.hero-title {
+    font-size: 3rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-lightgray);
+    margin-bottom: 50px;
+    font-weight: bold;
+}
+
+.hero .cta-microcopy {
+    color: var(--color-gold);
+}
+
+/* =========================================
+   ② Trust Section (Achievements)
+   ========================================= */
+.trust {
+    background-color: var(--color-offwhite);
+    text-align: center;
+}
+
+.trust-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 50px 0;
+    gap: 30px;
+}
+
+.stat-box {
+    flex: 1;
+    background: var(--color-white);
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-num {
+    display: block;
+    font-size: 3.5rem;
+    font-family: var(--font-serif);
+    color: var(--color-navy);
+    line-height: 1;
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+
+.stat-num em {
+    font-size: 1.2rem;
+    font-style: normal;
+    color: var(--color-gray);
+    font-family: var(--font-sans);
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--color-gray);
+}
+
+.authority {
+    margin-top: 40px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-weight: bold;
+    color: var(--color-navy);
+}
+
+.trust .cta-microcopy {
+    color: var(--color-navy);
+    margin-top: 30px;
+}
+
+/* =========================================
+   ③ Problem Section (Empathy)
+   ========================================= */
+.problem {
+    background-color: var(--color-white);
+}
+
+.problem-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.problem-item {
+    background-color: var(--color-offwhite);
+    padding: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.problem-item .check-icon {
+    font-size: 1.5rem;
+    color: var(--color-cta);
+    margin-right: 15px;
+    line-height: 1;
+    margin-top: 5px;
+}
+
+.problem-item p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.problem-item strong {
+    color: var(--color-navy);
+}
+
+.problem-conclusion {
+    text-align: center;
+    font-size: 1.4rem;
+    font-family: var(--font-serif);
+    font-weight: bold;
+    color: var(--color-cta);
+    padding: 30px;
+    border: 2px solid var(--color-cta);
+    border-radius: 8px;
+    background-color: #fffaf0;
+}
+
+.problem-conclusion strong {
+    color: #b30000;
+}
+
+/* =========================================
+   ④ Solution Section
+   ========================================= */
+.solution {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+.solution .section-title {
+    color: var(--color-white);
+}
+
+.solution-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.card {
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    color: var(--color-black);
+}
+
+.card-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 2rem;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-title {
+    padding: 30px 25px 10px;
+    font-size: 1.2rem;
+    color: var(--color-navy);
+}
+
+.card-desc {
+    padding: 0 25px 30px;
+    color: var(--color-gray);
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   ストーリー Section
+   ========================================= */
+.story {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    position: relative;
+}
+
+.story-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.story-content {
+    flex: 1;
+}
+
+.story-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--color-gold);
+    line-height: 1.5;
+}
+
+.story-text p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    color: #dcdcdc;
+}
+
+.story-text strong {
+    color: var(--color-cta);
+    background-color: #fffaf0;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.story-image {
+    flex: 1;
+}
+
+.story-image img {
+    border-radius: 8px;
+    box-shadow: 15px 15px 0 var(--color-gold);
+}
+
+/* =========================================
+   ⑤ CTA Form Section
+   ========================================= */
+.cta {
+    background-color: var(--color-offwhite);
+    text-align: center;
+}
+
+.cta-box {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--color-white);
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border-top: 6px solid var(--color-cta);
+}
+
+.cta-title {
+    font-size: 1.8rem;
+    color: var(--color-navy);
+    margin-bottom: 30px;
+}
+
+.cta-price {
+    background-color: #fffaf0;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 2px dashed var(--color-cta);
+    border-radius: 8px;
+}
+
+.price-label {
+    font-weight: bold;
+    color: var(--color-gray);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.price-value {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--color-cta);
+    line-height: 1;
+}
+
+.cta-urgency {
+    color: #b30000;
+    font-weight: bold;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.cta-form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-navy);
+}
+
+.input-group .required {
+    background-color: var(--color-cta);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    border: 1px solid var(--color-lightgray);
+    border-radius: 6px;
+    background-color: var(--color-offwhite);
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--color-cta);
+    background-color: var(--color-white);
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 25px;
+    font-size: 1.3rem;
+}
+
+.security-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    margin-top: 20px;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.footer {
+    background-color: var(--color-black);
+    color: var(--color-gray);
+    text-align: center;
+    padding: 40px 0;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        padding-top: 20px;
+    }
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .sp-br {
+        display: block;
+    }
+
+    .trust-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .problem-list,
+    .solution-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .story-container {
+        flex-direction: column;
+    }
+
+    .cta-btn {
+        padding: 20px 20px;
+        font-size: 1.1rem;
+        width: 100%;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .cta-box {
+        padding: 30px 20px;
+    }
+
+    .price-value {
+        font-size: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 40px;
+    }
+
+    .hero-badge {
+        font-size: 0.9rem;
+        padding: 6px 16px;
+    }
+
+    .cta-microcopy {
+        font-size: 1rem;
+    }
+}
